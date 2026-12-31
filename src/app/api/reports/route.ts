@@ -197,7 +197,7 @@ export async function GET(req: NextRequest) {
     const [manufacturers, models, assets] = await Promise.all([
       prisma.lookupValue.findMany({ where: { category: 'manufacturer', parentValue: '' }, orderBy: { value: 'asc' } }),
       prisma.lookupValue.findMany({ where: { category: 'model' }, orderBy: { value: 'asc' } }),
-      prisma.asset.findMany({ select: { building: true }, where: { building: { not: null }, ...notDeleted }, distinct: ['building'], orderBy: { building: 'asc' } }),
+      prisma.asset.findMany({ select: { building: true }, where: notDeleted, distinct: ['building'], orderBy: { building: 'asc' } }),
     ])
     return NextResponse.json({
       manufacturers: manufacturers.map(m => m.value),
