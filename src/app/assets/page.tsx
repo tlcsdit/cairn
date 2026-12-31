@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { AssetWithRelations } from '@/types'
 
-const BUILDINGS = ['', 'LPQ', 'MHS', 'BG', 'CC']
+const BUILDINGS = ['', 'LPQ', 'MHS', 'BG', 'CC', 'OFFSITE']
 const CONDITIONS = ['', 'New', 'Good', 'Fair', 'Poor']
 
 export default function AssetsPage() {
