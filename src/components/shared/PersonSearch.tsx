@@ -40,7 +40,7 @@ export function PersonSearch({ label = 'Assign to Person', value, onSelect }: Pr
         <ul className="absolute z-10 w-full bg-card border rounded shadow-md max-h-48 overflow-y-auto">
           {results.map(p => (
             <li
-              key={key={p.email || p.name}}
+              key={p.email || p.name}
               className="px-3 py-2 hover:bg-secondary cursor-pointer text-sm"
               onMouseDown={() => { onSelect(p); setQuery(p.name); setOpen(false) }}
             >
